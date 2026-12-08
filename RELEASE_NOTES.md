@@ -1,7 +1,6 @@
-## Changes
+# Quest Reward Reset Tokens 1.1.2
 
-- Fixed first-run setup being skipped by an empty, incomplete, or invalid installation TOML. Successfully completed installations still skip setup.
+- Update quest-reward reset tokens to Plugin ABI 5.
+- Retain the corrected first-install completion checks and existing token behavior.
 
-## Compatibility
-
-Windows x64; D2RLoader PluginSDK 0.4.0 / Plugin ABI 4. Existing native layout checks and previously documented testing limits remain applicable. This maintenance build has not been retested in-game.
+Windows x64; D2RLoader 1.4.1-beta, Plugin ABI 5. Preserve existing configuration and user data when updating.

@@ -1,0 +1,5 @@
+# I Hate TOMLs metadata. Plugin behavior is configured through its existing interface.
+
+[iht]
+exclude = false
+plugin_id = "madmike-quest-reward-reset"

@@ -6,11 +6,11 @@
 |---|---|
 | Plugin name | Quest Reward Reset |
 | Plugin ID | madmike-quest-reward-reset |
-| Release version | 1.1.1 |
-| Inventory updated | 2026-11-27 |
-| Source revision | v1.1.1 release source |
+| Release version | 1.1.2 |
+| Inventory updated | 2026-12-08 |
+| Source revision | Release runtime/config SHA-256 af9e6d58ea5bb584e0b84c1ef20a6822fb56f13981bf7bbdb36b03aae9a8c4dc |
 | D2R build(s) audited | Not validated |
-| D2RLoader SDK / Plugin ABI | PluginSDK 0.4.0 / Plugin ABI 4 |
+| D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Complete |
 
 ## Scope and method
@@ -36,3 +36,8 @@ Numeric native addresses are reported as RVAs. This Win32 hook has no native add
 This is a source-level hook-site audit. No specific D2R build was audited or runtime-validated for this inventory. Quest helper RVAs and their expected-byte witnesses are build-specific and are guarded in source, but those helper calls are outside the hook-site inventory.
 
 Release 1.1.1 review: no native hook, patch, vtable, or OS input/message hook targets changed. Existing validation limits remain applicable.
+
+ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesses are retained from this plugin's own baseline. Rebuilt for D2RLoader 1.4.0-beta. Existing audit limitations remain; in-game verification is pending.
+
+
+Release preparation 2026-12-08: verified against the authoritative repaired source. Native profiles, assembly adapters, interception addresses and expected byte contracts are unchanged. Only the normal-probability Release build is distributed.

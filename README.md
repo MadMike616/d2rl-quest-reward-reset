@@ -1,6 +1,6 @@
 # Quest Reward Reset Tokens
 
-Current release: 1.1.1. Fixed first-run setup being skipped by an empty, incomplete, or invalid installation TOML. Successfully completed installations still skip setup.
+Current release: **1.1.2**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
 
 A D2RLoader plugin that adds three right-click tokens for reusing quest rewards.
 
@@ -15,9 +15,9 @@ Use a token from your inventory or Horadric Cube. It resets the reward for the c
 ## Compatibility
 
 - Windows x64
-- D2RLoader with Plugin ABI 4 support
-- Built with the official D2RLoader PluginSDK 0.4.0 (ABI 4)
-- Tested with D2RLoader 1.3.1-beta
+- D2RLoader with Plugin ABI 5 support
+- Built with the official D2RLoader PluginSDK 0.5.0 (ABI 5)
+- Tested with D2RLoader 1.4.1-beta
 
 ## Install
 
@@ -63,10 +63,10 @@ To remove the token data, first remove the tokens from characters and stashes th
 
 ## Build
 
-Build with CMake 3.29 or newer and an x64 MSVC toolchain. Download the official [D2RLoader PluginSDK](https://github.com/D2RLoader/PluginSDK) 0.4.0 separately, then set `D2RPLUGIN_SDK_ROOT` to its `SDK-0.4.0` directory:
+Build with CMake 3.29 or newer and an x64 MSVC toolchain. Download the official [D2RLoader PluginSDK](https://github.com/D2RLoader/PluginSDK) 0.4.0 separately, then set `D2RPLUGIN_SDK_ROOT` to its `SDK-0.5.0` directory:
 
 ```powershell
-cmake -S . -B ../build/quest-reward-reset -A x64 -DD2RPLUGIN_SDK_ROOT="C:/path/to/PluginSDK/SDK-0.4.0"
+cmake -S . -B ../build/quest-reward-reset -A x64 -DD2RPLUGIN_SDK_ROOT="C:/path/to/PluginSDK/SDK-0.5.0"
 cmake --build ../build/quest-reward-reset --config Release
 ```
 
@@ -75,3 +75,8 @@ The build produces `d2rl-quest-reward-reset.dll`. GitHub releases ship an optimi
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.
+
+ABI 5 configuration: embedded defaults include `[iht] exclude = false`; existing exclusion choices and settings are retained. A previously absent loader TOML can be created from these defaults on first load.
