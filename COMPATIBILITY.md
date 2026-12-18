@@ -1,6 +1,6 @@
 # Build and compatibility
 
-Version 1.1.2; author MadMike; MIT license.
+Version 1.1.3 (development); author MadMike; MIT license.
 
 This source uses official PluginSDK 0.5.0 at `8d6bf3633554800f0f870d9ae84fc1935ce223a3` and Plugin ABI 5. Use that revision when building. Loader 1.4.1-beta is the compatibility target; required runtime services, native bytes and layouts are validated individually.
 

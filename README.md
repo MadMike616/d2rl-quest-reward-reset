@@ -1,6 +1,6 @@
 # Quest Reward Reset Tokens
 
-Current release: **1.1.2**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
+Current release: **1.1.3**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
 
 A D2RLoader plugin that adds three right-click tokens for reusing quest rewards.
 
@@ -21,7 +21,7 @@ Use a token from your inventory or Horadric Cube. It resets the reward for the c
 
 ## Install
 
-These instructions describe v1.1.1. If you download an older DLL, use the README for its release tag.
+These instructions describe v1.1.3. If you download an older DLL, use the README for its release tag.
 
 You need an unpacked, writable mod. In the standard layout, `mods/<ModName>/<ModName>.mpq` is a directory that contains the mod's loose `data` files.
 
@@ -53,7 +53,9 @@ When the completion token is absent, false, or invalid, the plugin prepares the 
 
 If a write fails, the installer restores the files it already changed and removes any files it just created. It leaves the completion token incomplete so setup can retry. If a file cannot be restored, the log points to the backup for manual recovery.
 
-The embedded token data includes its source `misc.txt` header. During installation, the plugin maps token values to the active `misc.txt` columns by exact name, so reordering columns does not shift values. Columns present only in the active file are left empty. Source columns absent from the active file are skipped; the installer requires a `code` column but does not validate missing nonempty fields against the combined weapons, armor, and misc schema. A mod that moves a populated token field to another table could therefore leave the token rows incomplete. Empty or duplicate column names are rejected.
+The embedded token data includes its source `misc.txt` header. During installation, the plugin maps values by exact column name, so reordered columns do not shift values. Both headers must have unique, nonempty column names and a `code` column. If a populated source field is missing from the active header, setup stops before backups or writes and the log names the missing column and affected token. A source field can be omitted only when its values are empty, except for `*Creator`, which is omitted whenever the active header lacks it. If the active header has `*Creator`, each token row receives `MadMike`, even when the source has no creator field. Other active columns without a source field stay blank. No columns are added, and new rows are appended at EOF without reordering existing rows. Empty trailing row padding is tolerated; unnamed header columns are rejected.
+
+When setup is rerun, otherwise matching token rows from older installs can have their creator and legacy tooltip metadata repaired. Unrelated rows and conflicting token definitions are preserved; conflicting definitions stop setup. Existing completed installations are skipped until setup is explicitly requested again.
 
 Tooltips are supplied by the plugin at runtime through the SDK item-tooltip event. The installer does not add custom strings to `item-modifiers.json`.
 
@@ -63,14 +65,7 @@ To remove the token data, first remove the tokens from characters and stashes th
 
 ## Build
 
-Build with CMake 3.29 or newer and an x64 MSVC toolchain. Download the official [D2RLoader PluginSDK](https://github.com/D2RLoader/PluginSDK) 0.4.0 separately, then set `D2RPLUGIN_SDK_ROOT` to its `SDK-0.5.0` directory:
-
-```powershell
-cmake -S . -B ../build/quest-reward-reset -A x64 -DD2RPLUGIN_SDK_ROOT="C:/path/to/PluginSDK/SDK-0.5.0"
-cmake --build ../build/quest-reward-reset --config Release
-```
-
-The build produces `d2rl-quest-reward-reset.dll`. GitHub releases ship an optimized Release build. The DLL contains the token data and artwork used by the installer.
+See [BUILD.md](BUILD.md) for the portable CMake Release build, tests and packaging commands. The exact SDK and all required source inputs are redistributed with the source.
 
 ## License
 

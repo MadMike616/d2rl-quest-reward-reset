@@ -4,3 +4,6 @@
 
 # Exclude the workspace-only hook inventory template.
 HOOK_INVENTORY_TEMPLATE.md export-ignore
+
+/third_party/PluginSDK/** -text
+HOOK_INVENTORY_TEMPLATE.md export-ignore

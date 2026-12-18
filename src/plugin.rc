@@ -1,3 +1,4 @@
+#include "release_version.h"
 #include <windows.h>
 #include <D2RLPlugin/resource.h>
 #include <D2RLPlugin/version.h>
@@ -18,8 +19,8 @@ IDR_RESET_LARZUK_PNG RCDATA "assets/install/data/hd/global/ui/items/misc/quest/r
 IDR_RESET_TOKEN_ITEM_MAPPINGS RCDATA "assets/install/item-reset-token-mappings.json"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,1,2,0
- PRODUCTVERSION 1,1,2,0
+ FILEVERSION PLUGIN_VERSION_RESOURCE
+ PRODUCTVERSION PLUGIN_VERSION_RESOURCE
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0
  FILEOS 0x40004L
@@ -32,12 +33,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "MadMike\0"
             VALUE "FileDescription", "Quest Reward Reset Tokens for D2RLoader\0"
-            VALUE "FileVersion", "1.1.2.0\0"
+            VALUE "FileVersion", PLUGIN_VERSION
             VALUE "InternalName", "d2rl-quest-reward-reset\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 MadMike\0"
             VALUE "OriginalFilename", "d2rl-quest-reward-reset.dll\0"
             VALUE "ProductName", "Quest Reward Reset Tokens\0"
-            VALUE "ProductVersion", "1.1.2.0\0"
+            VALUE "ProductVersion", PLUGIN_VERSION
         END
     END
     BLOCK "VarFileInfo"

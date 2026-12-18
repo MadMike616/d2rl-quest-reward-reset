@@ -6,9 +6,9 @@
 |---|---|
 | Plugin name | Quest Reward Reset |
 | Plugin ID | madmike-quest-reward-reset |
-| Release version | 1.1.2 |
-| Inventory updated | 2026-12-08 |
-| Source revision | Release runtime/config SHA-256 af9e6d58ea5bb584e0b84c1ef20a6822fb56f13981bf7bbdb36b03aae9a8c4dc |
+| Release version | 1.1.3 |
+| Inventory updated | 2026-12-18 |
+| Source revision | v1.1.3 release source; exact commit recorded in release-manifest.json |
 | D2R build(s) audited | Not validated |
 | D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Complete |
@@ -41,3 +41,7 @@ ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesse
 
 
 Release preparation 2026-12-08: verified against the authoritative repaired source. Native profiles, assembly adapters, interception addresses and expected byte contracts are unchanged. Only the normal-probability Release build is distributed.
+
+Development 2026-12-11: `misc.txt` merge validation and creator attribution updated in `src/misc_table.cpp`; native and OS hook sites, expected-byte checks, and quest-reset behavior are unchanged from v1.1.2.
+
+2026-12-18 release review: native interception sites, byte guards and data formats are unchanged from this plugin’s maintained baseline. Build/package changes introduce no additional hooks. Release-specific automated checks and game-test limits are recorded in the release manifest.
