@@ -1,4 +1,6 @@
-# Quest Reward Reset Tokens 1.1.2
+# Changelog
+
+## 1.1.2
 
 - Update quest-reward reset tokens to Plugin ABI 5.
 - Retain the corrected first-install completion checks and existing token behavior.

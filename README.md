@@ -80,3 +80,7 @@ MIT. See [LICENSE](LICENSE).
 If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.
 
 ABI 5 configuration: embedded defaults include `[iht] exclude = false`; existing exclusion choices and settings are retained. A previously absent loader TOML can be created from these defaults on first load.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release history.
